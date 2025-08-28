@@ -5,6 +5,8 @@
 > **Performance polish:** Skeleton loading  
 > **Tests:** 1 Unit (Karma/Jasmine) + 1 E2E (Cypress)
 
+**Documentation:** [ARCHITECTURE.md](./ARCHITECTURE.md)
+
 ---
 
 ## Packages & Versions (from `package.json`)
