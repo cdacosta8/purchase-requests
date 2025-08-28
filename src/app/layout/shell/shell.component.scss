@@ -1,0 +1,38 @@
+ .shell {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 100dvh;
+ }
+
+ .sidebar {
+    background: var(--color-surface);
+    padding: var(--space-4);
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+ }
+
+ .nav a {
+    display: flex;
+    gap: .75rem;
+    align-items: center;
+    padding: .6rem .8rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--color-text);
+ }
+
+ .nav a.active {
+    background: color-mix(in oklab, var(--color-primary) 20%, transparent);
+ }
+
+ header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-3) var(--space-4);
+ }
+
+ .content {
+    padding: var(--space-4);
+ }

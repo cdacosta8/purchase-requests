@@ -1,0 +1,19 @@
+<div class="shell" [attr.data-theme]="theme()">
+  <aside class="sidebar">
+    <h3 style="margin:0 0 var(--space-3)">Purchase Requests</h3>
+    <nav class="nav" aria-label="Main">
+      <a routerLink="/tasks" routerLinkActive="active"><mat-icon>list_alt</mat-icon> Tasks</a>
+      <a routerLink="/users" routerLinkActive="active"><mat-icon>groups</mat-icon> Users</a>
+      <a routerLink="/settings" routerLinkActive="active"><mat-icon>settings</mat-icon> Settings</a>
+    </nav>
+  </aside>
+  <main>
+    <header>
+      <h2 style="margin:0">Tasks</h2>
+      <button mat-stroked-button (click)="toggleTheme()"><mat-icon>brightness_6</mat-icon> Theme</button>
+    </header>
+    <section class="content">
+      <router-outlet></router-outlet>
+    </section>
+  </main>
+</div>

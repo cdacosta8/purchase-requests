@@ -1,0 +1,28 @@
+ <div class="table" role="table" aria-label="Tasks table">
+    <div class="row header" role="row">
+      <div role="columnheader">Title</div>
+      <div role="columnheader">Status</div>
+      <div role="columnheader">Priority</div>
+      <div role="columnheader">Due</div>
+      <div role="columnheader">Tags</div>
+      <div role="columnheader" class="actions">Actions</div>
+    </div>
+
+    <div class="row" role="row" *ngFor="let t of tasks">
+      <div role="cell"><span class="title" [title]="t.title">{{t.title}}</span></div>
+      <div role="cell"><span class="badge" [attr.data-variant]="t.status">{{t.status}}</span></div>
+      <div role="cell">{{t.priority ?? '—'}}</div>
+      <div role="cell">{{t.dueDate | date:'mediumDate' }}</div>
+      <div role="cell">
+        <mat-chip-set *ngIf="t.tags?.length">
+          <mat-chip *ngFor="let tag of (t.tags | slice:0:3)">{{tag}}</mat-chip>
+          <mat-chip *ngIf="(t.tags?.length ?? 0) > 3">+{{t.tags!.length - 3}}</mat-chip>
+        </mat-chip-set>
+      </div>
+      <div role="cell" class="actions">
+        <button mat-button (click)="edit.emit(t.uid)"><mat-icon>edit</mat-icon>Edit</button>
+      </div>
+    </div>
+
+    <div class="empty" *ngIf="!tasks?.length">No results</div>
+  </div>

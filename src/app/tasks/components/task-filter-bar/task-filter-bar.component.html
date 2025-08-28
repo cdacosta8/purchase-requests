@@ -1,0 +1,32 @@
+<div class="filters">
+    <mat-form-field appearance="outline">
+      <mat-label>Search</mat-label>
+      <input matInput [(ngModel)]="search" (ngModelChange)="searchChange.emit($event)" placeholder="Title or requester...">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Status</mat-label>
+      <mat-select [(ngModel)]="statuses" (ngModelChange)="statusChange.emit($event)" multiple>
+        <mat-option *ngFor="let s of ALL" [value]="s">{{s}}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Sort by</mat-label>
+      <mat-select [(ngModel)]="sortBy" (ngModelChange)="emitSort()">
+        <mat-option value="updatedAt">Updated</mat-option>
+        <mat-option value="dueDate">Due date</mat-option>
+        <mat-option value="title">Title</mat-option>
+        <mat-option value="priority">Priority</mat-option>
+        <mat-option value="status">Status</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Direction</mat-label>
+      <mat-select [(ngModel)]="sortDir" (ngModelChange)="emitSort()">
+        <mat-option value="desc">Desc</mat-option>
+        <mat-option value="asc">Asc</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>

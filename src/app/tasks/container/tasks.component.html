@@ -1,0 +1,23 @@
+  <app-task-filter-bar
+      (searchChange)="onSearchChange($event)"
+      (statusChange)="onStatusChange($event)"
+      (sortChange)="onSortChange($event)">
+    </app-task-filter-bar>
+
+    <div style="display:flex; justify-content:flex-end; margin: 1rem 0">
+      <button mat-raised-button color="primary" (click)="createTask()">New Task</button>
+    </div>
+
+    <!-- Skeleton mientras carga (usa tu selector loading()) -->
+    <app-skeleton-table *ngIf="loading(); else content" [rows]="8"></app-skeleton-table>
+
+ <ng-template #content>
+  <app-task-table [tasks]="tasks()" (edit)="editTask($event)"></app-task-table>
+  <mat-paginator
+    [length]="total()"
+    [pageIndex]="pageIdx()"
+    [pageSize]="pageSize()"
+    [pageSizeOptions]="[5,10,25]"
+    (page)="onPageChange($event)">
+  </mat-paginator>
+</ng-template>

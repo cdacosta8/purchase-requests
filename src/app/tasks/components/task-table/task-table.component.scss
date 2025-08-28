@@ -1,0 +1,53 @@
+ .table {
+     width: 100%;
+     border: 1px solid color-mix(in oklab, var(--color-text) 12%, transparent);
+     border-radius: var(--radius);
+     overflow: hidden;
+ }
+
+ .row {
+     display: grid;
+     grid-template-columns: 2fr 1fr 1fr 1fr 2fr 1fr;
+     gap: .5rem;
+     padding: .75rem 1rem;
+     align-items: center;
+ }
+
+ .header {
+     background: color-mix(in oklab, var(--color-text) 6%, transparent);
+     font-weight: 600;
+ }
+
+ .row:not(.header) {
+     border-top: 1px solid color-mix(in oklab, var(--color-text) 10%, transparent);
+ }
+
+ .title {
+     display: -webkit-box;
+     -webkit-line-clamp: 1;
+     -webkit-box-orient: vertical;
+     overflow: hidden;
+ }
+
+ .actions {
+     display: flex;
+     justify-content: flex-end;
+ }
+
+ .badge {
+     padding: .15rem .5rem;
+     border-radius: 999px;
+     font-size: var(--font-sm);
+     background: color-mix(in oklab, var(--color-primary) 20%, transparent);
+ }
+
+ @media (max-width: 768px) {
+     .row {
+         grid-template-columns: 1fr;
+         align-items: start;
+     }
+
+     .actions {
+         justify-content: flex-start;
+     }
+ }

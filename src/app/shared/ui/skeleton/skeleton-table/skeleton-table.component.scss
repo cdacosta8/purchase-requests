@@ -1,0 +1,26 @@
+.skeleton { padding: var(--space-3); }
+
+.header {
+  height: 36px;
+  border-radius: 10px;
+  margin-bottom: var(--space-2);
+  background:
+    linear-gradient(90deg, transparent, rgba(255,255,255,.08), transparent) 0 0 / 220px 100% no-repeat,
+    color-mix(in oklab, var(--color-text) 10%, var(--color-surface));
+  animation: shimmer 1.2s infinite linear;
+}
+
+.row {
+  height: 48px;
+  border-radius: 10px;
+  margin: 0 0 .5rem;
+  background:
+    linear-gradient(90deg, transparent, rgba(255,255,255,.08), transparent) 0 0 / 220px 100% no-repeat,
+    color-mix(in oklab, var(--color-text) 10%, var(--color-surface));
+  animation: shimmer 1.2s infinite linear;
+}
+
+@keyframes shimmer {
+  from { background-position: -220px 0, 0 0; }
+  to   { background-position: calc(220px + 100%) 0, 0 0; }
+}
