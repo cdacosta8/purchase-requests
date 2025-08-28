@@ -32,7 +32,8 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "e2e": "start-server-and-test start http://localhost:4200 'cypress run'",
-    "e2e:open": "start-server-and-test start http://localhost:4200 'cypress open'"
+    "e2e:open": "start-server-and-test start http://localhost:4200 'cypress open'",
+    "deploy:gh": "ng build --configuration production --base-href /purchase-requests/ --deploy-url /purchase-requests/ && ngh --dir=dist/purchase-requests"
   }
 }
 ```
@@ -45,7 +46,13 @@ npm start                 # dev server → http://localhost:4200
 npm run test              # unit tests (Karma/Jasmine)
 npm run e2e               # E2E headless (Cypress)
 npm run e2e:open          # E2E interactive (Cypress app)
+npm run deploy:gh         # Deploy app GitHub Pages
 ```
+---
+
+## Live Demo
+
+- **GitHub Pages**: https://cdacosta8.github.io/purchase-requests/
 
 ---
 

@@ -21,11 +21,10 @@ export interface Task {
   description?: string;
   status: TaskStatus;
   priority?: TaskPriority;
-  dueDate?: string;      // ISO
+  dueDate?: string;
   tags?: string[];
   requesterName?: string;
 
-  // El mock trae un objeto 'assignee'
   assignee?: {
     id: string;
     name: string;
@@ -34,6 +33,6 @@ export interface Task {
     active?: boolean;
   } | null;
 
-  createdAt?: string;    // ISO
-  updatedAt?: string;    // ISO
+  createdAt?: string;
+  updatedAt?: string;
 }

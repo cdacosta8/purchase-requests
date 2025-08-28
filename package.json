@@ -8,7 +8,8 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "e2e": "start-server-and-test start http://localhost:4200 'cypress run'",
-    "e2e:open": "start-server-and-test start http://localhost:4200 'cypress open'"
+    "e2e:open": "start-server-and-test start http://localhost:4200 'cypress open'",
+    "deploy:gh": "ng build --configuration production --base-href /purchase-requests/ --deploy-url /purchase-requests/ && ngh --dir=dist/purchase-requests"
   },
   "private": true,
   "dependencies": {
@@ -36,6 +37,7 @@
     "@angular/cli": "~16.1.5",
     "@angular/compiler-cli": "^16.1.0",
     "@types/jasmine": "~4.3.0",
+    "angular-cli-ghpages": "^2.0.3",
     "cypress": "^15.0.0",
     "jasmine-core": "~4.6.0",
     "karma": "~6.4.0",
